@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Saucony - L'ultime expérience de running. Découvrez nos chaussures de performance avec technologie de pointe.">
+<title>Saucony — L'Ultime Expérience de Running</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--gold:#D4AF37;
+--black:#050505;
+--soft:#0d0d0d;
+--gray:#9a9a9a;
+--white:#f5f5f5;
+--saucony-red:#E63946;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Inter;
+background:var(--black);
+color:var(--white);
+overflow-x:hidden;
+}
+
+/* LOADER CINEMATIC */
+.loader{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+}
+
+.loader h1{
+font-family:Cormorant Garamond;
+font-size:42px;
+color:var(--saucony-red);
+letter-spacing:6px;
+animation:fade 2s infinite;
+}
+
+@keyframes fade{
+0%{opacity:.2;transform:scale(.98);}
+50%{opacity:1;transform:scale(1);}
+100%{opacity:.2;transform:scale(.98);}
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+z-index:1000;
+backdrop-filter:blur(20px);
+background:rgba(0,0,0,.35);
+transition:.3s;
+}
+
+nav.shrink{
+padding:10px 60px;
+background:rgba(0,0,0,.85);
+}
+
+.logo{
+font-family:Cormorant Garamond;
+font-size:28px;
+letter-spacing:3px;
+font-weight:600;
+}
+.logo span{color:var(--saucony-red);}
+
+.links{
+display:flex;
+gap:40px;
+list-style:none;
+}
+.links a{
+color:var(--gray);
+text-decoration:none;
+font-size:12px;
+letter-spacing:2px;
+transition:.3s;
+}
+.links a:hover{color:var(--saucony-red);}
+
+/* HERO CINEMATIC PARALLAX */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:0 60px;
+position:relative;
+overflow:hidden;
+}
+
+.hero-bg{
+position:absolute;
+inset:0;
+background:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2500') center/cover;
+transform:scale(1.3);
+filter:brightness(.4);
+}
+
+.layer{
+position:absolute;
+inset:0;
+background:radial-gradient(circle at 30% 40%,rgba(230,57,70,.12),transparent 60%);
+}
+
+.hero-content{
+position:relative;
+max-width:800px;
+}
+
+.hero h1{
+font-family:Cormorant Garamond;
+font-size:96px;
+line-height:1;
+font-weight:700;
+letter-spacing:2px;
+}
+
+.hero h1 span{color:var(--saucony-red);}
+
+.hero p{
+margin-top:20px;
+color:var(--gray);
+line-height:1.8;
+max-width:600px;
+font-size:16px;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:16px 34px;
+border:2px solid var(--saucony-red);
+color:var(--saucony-red);
+text-decoration:none;
+letter-spacing:2px;
+font-weight:600;
+transition:.4s;
+cursor:pointer;
+}
+.btn:hover{
+background:var(--saucony-red);
+color:white;
+transform:translateY(-5px);
+}
+
+/* SECTION */
+section{
+padding:140px 60px;
+}
+
+/* CINEMATIC REVEAL */
+.reveal{
+opacity:0;
+transform:translateY(80px);
+transition:1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.title{
+font-family:Cormorant Garamond;
+font-size:64px;
+margin-bottom:20px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.title span{color:var(--saucony-red);}
+
+.subtitle{
+color:var(--gray);
+max-width:700px;
+line-height:1.8;
+margin-bottom:60px;
+font-size:16px;
+}
+
+/* FEATURE SPOTLIGHT */
+.spotlight{
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:60px;
+align-items:center;
+}
+
+.spotlight img{
+width:100%;
+border-radius:12px;
+filter:brightness(.9);
+transform:scale(1.05);
+transition:1s;
+box-shadow:0 20px 60px rgba(230,57,70,.15);
+}
+
+.spotlight-text h2{
+font-size:52px;
+font-family:Cormorant Garamond;
+font-weight:700;
+margin-bottom:15px;
+}
+
+.spotlight-text p{
+color:var(--gray);
+line-height:1.8;
+margin-top:20px;
+font-size:15px;
+}
+
+.tech-list{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:30px;
+}
+
+.tech-item{
+padding:15px;
+border-left:3px solid var(--saucony-red);
+background:rgba(230,57,70,.05);
+border-radius:4px;
+}
+
+.tech-item strong{
+color:var(--saucony-red);
+}
+
+/* CONFIGURATOR */
+.config{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.config img{
+width:100%;
+border-radius:14px;
+transition:1s;
+box-shadow:0 20px 60px rgba(230,57,70,.1);
+}
+
+.config-content h2{
+font-family:Cormorant Garamond;
+font-size:48px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.config-content p{
+color:var(--gray);
+margin-top:10px;
+font-size:15px;
+}
+
+.options{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:30px;
+}
+
+.opt{
+padding:14px 20px;
+border:2px solid #222;
+cursor:pointer;
+color:var(--gray);
+transition:.3s;
+font-size:13px;
+font-weight:500;
+letter-spacing:1px;
+border-radius:6px;
+}
+.opt:hover{
+border-color:var(--saucony-red);
+color:var(--saucony-red);
+}
+.opt.active{
+border-color:var(--saucony-red);
+color:white;
+background:var(--saucony-red);
+}
+
+.shoe-specs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:30px;
+padding-top:30px;
+border-top:1px solid rgba(230,57,70,.2);
+}
+
+.spec{
+font-size:13px;
+}
+.spec strong{
+color:var(--saucony-red);
+display:block;
+margin-bottom:5px;
+}
+
+/* FOOTER */
+footer{
+padding:80px 60px;
+text-align:center;
+color:var(--gray);
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+footer p{
+font-size:14px;
+}
+
+@media(max-width:900px){
+.hero h1{font-size:52px;}
+.spotlight,.config{grid-template-columns:1fr;}
+nav{padding:15px 30px;}
+section{padding:80px 30px;}
+.hero{padding:0 30px;}
+.logo{font-size:24px;}
+.links{gap:20px;}
+}
+
+@media(max-width:600px){
+.hero h1{font-size:36px;}
+.title{font-size:42px;}
+.tech-list{grid-template-columns:1fr;}
+.shoe-specs{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+<h1>SAUCONY</h1>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+<div class="logo">SAUCONY <span>RUNNING</span></div>
+<ul class="links">
+<li><a href="#hero">Accueil</a></li>
+<li><a href="#perf">Performance</a></li>
+<li><a href="#config">Configurateur</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-bg" id="bg"></div>
+<div class="layer"></div>
+
+<div class="hero-content reveal">
+<h1>L'ULTIME <span>EXPÉRIENCE</span> DE RUNNING</h1>
+<p>Chaque foulée transcendée. Une fusion parfaite entre technologie d'avant-garde et design émotionnel pour repousser vos limites.</p>
+<a class="btn" href="#perf">Découvrir</a>
+</div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="perf" class="reveal">
+
+<div class="title">Performance <span>Révolutionnaire</span></div>
+<p class="subtitle">Saucony sélectionne uniquement les technologies les plus innovantes pour créer des chaussures qui transcendent la performance.</p>
+
+<div class="spotlight">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600" alt="Chaussure Saucony Performance">
+<div class="spotlight-text">
+<h2>Puissance & Légèreté</h2>
+<p>Nos chaussures de running incarnent l'équilibre parfait entre performance absolue et confort exceptionnel. Chaque détail a été pensé pour optimiser votre foulée et minimiser la fatigue.</p>
+
+<div class="tech-list">
+<div class="tech-item">
+<strong>🔴 PWRRUN+</strong><br>
+Mousse ultra légère et réactive pour un rebond maximal
+</div>
+<div class="tech-item">
+<strong>⚡ ISOFIT</strong><br>
+Maintien dynamique et naturel du pied
+</div>
+<div class="tech-item">
+<strong>💨 GRID</strong><br>
+Stabilité améliorée à chaque impact
+</div>
+<div class="tech-item">
+<strong>🌊 EVERUN</strong><br>
+Amortissement continu pour plus de confort
+</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- CONFIGURATEUR -->
+<section id="config" class="reveal">
+
+<div class="title">Configurateur <span>Interactif</span></div>
+
+<div class="config">
+
+<img id="shoeImg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400" alt="Chaussure Saucony">
+
+<div class="config-content">
+<h2 id="shoeName">Saucony Triumph 20</h2>
+<p>Sélectionnez votre chaussure de running idéale et découvrez ses caractéristiques uniques.</p>
+
+<div class="options">
+<div class="opt active" onclick="setShoe(0)">Triumph 20</div>
+<div class="opt" onclick="setShoe(1)">Ride 16</div>
+<div class="opt" onclick="setShoe(2)">Kinvara Pro</div>
+</div>
+
+<div class="shoe-specs">
+<div class="spec">
+<strong>Type</strong>
+<span id="shoeType">Amorti maximal</span>
+</div>
+<div class="spec">
+<strong>Poids</strong>
+<span id="shoeWeight">310g</span>
+</div>
+<div class="spec">
+<strong>Drop</strong>
+<span id="shoeDrop">10mm</span>
+</div>
+<div class="spec">
+<strong>Utilisation</strong>
+<span id="shoeUse">Routes & longues distances</span>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Saucony — L'Ultime Expérience de Running</p>
+<p style="margin-top:15px;font-size:12px;color:#666;">Repoussez vos limites. Transcendez votre potentiel.</p>
+</footer>
+
+<script>
+
+// loader
+window.addEventListener("load",()=>{
+document.getElementById("loader").style.display="none";
+});
+
+// reveal scroll
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting)e.target.classList.add("show");
+});
+});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// navbar shrink
+window.addEventListener("scroll",()=>{
+document.getElementById("nav").classList.toggle("shrink",window.scrollY>50);
+});
+
+// CONFIGURATEUR CHAUSSURES
+const shoes=[
+{
+img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400",
+name:"Saucony Triumph 20",
+type:"Amorti maximal",
+weight:"310g",
+drop:"10mm",
+use:"Routes & longues distances"
+},
+{
+img:"https://images.unsplash.com/photo-1597672200969-2b65d56bd16b?w=1400",
+name:"Saucony Ride 16",
+type:"Équilibre performance",
+weight:"295g",
+drop:"8mm",
+use:"Running quotidien polyvalent"
+},
+{
+img:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1400",
+name:"Saucony Kinvara Pro",
+type:"Vitesse & réactivité",
+weight:"215g",
+drop:"4.5mm",
+use:"Compétition & entraînement rapide"
+}
+];
+
+function setShoe(i){
+document.getElementById("shoeImg").src=shoes[i].img;
+document.getElementById("shoeName").innerText=shoes[i].name;
+document.getElementById("shoeType").innerText=shoes[i].type;
+document.getElementById("shoeWeight").innerText=shoes[i].weight;
+document.getElementById("shoeDrop").innerText=shoes[i].drop;
+document.getElementById("shoeUse").innerText=shoes[i].use;
+
+document.querySelectorAll(".opt").forEach((o,idx)=>{
+o.classList.toggle("active",idx===i);
+});
+}
+
+// parallax hero
+window.addEventListener("scroll",()=>{
+document.getElementById("bg").style.transform=
+`scale(1.3) translateY(${window.scrollY*0.3}px)`;
+});
+
+</script>
+
+</body>
+</html>
